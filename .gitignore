@@ -1,0 +1,54 @@
+*.iml
+.gradle
+.kotlin
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+debug.keystore
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+# No leading slash, so this covers ./.env AND backend/.env. The matching
+# .env.example files stay tracked and document every key.
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.pfx
+google-services.json
+
+# ─── Python / backend ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# ─── Generated ML artifacts ───────────────────────────────────────────────────
+# All rebuilt by `python -m app.ai.model_training`; the .joblib alone is ~35MB,
+# so it's regenerated rather than versioned.
+backend/app/ai/*.joblib
+backend/app/ai/skip_feature_names.json
+backend/app/ai/skip_model_metrics.json
+backend/app/ai/synthetic_queue_data.csv
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+*.apk
+*.aab
+*.osm
+*.osm.pbf
+*.dump
+*.sqlite3
+
+# ─── Photos uploaded in development ───────────────────────────────────────────
+/backend/photos/

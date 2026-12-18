@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title - Skip</title>
+<style>
+  :root { color-scheme: light dark; --text: #111827; --soft: #4b5563; --line: #d1d5db; --back: #fff; --link: #0062cc; --ok: #0c6a35; --bad: #a11717; }
+  @media (prefers-color-scheme: dark) { :root { --text: #f3f4f6; --soft: #b6bcc6; --line: #4b5563; --back: #15181d; --link: #6cb2ff; --ok: #6fd09a; --bad: #ff9c9c; } }
+  body { margin: 0; background: var(--back); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  .brand { color: var(--link); font-weight: 800; font-size: 1.25rem; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 1rem 0 .5rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .25rem; }
+  p, ul { margin: .5rem 0; } ul { padding-left: 1.25rem; }
+  a { color: var(--link); } .soft { color: var(--soft); }
+  label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+  input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 .75rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 10px; }
+  button { margin-top: 1.25rem; width: 100%; min-height: 48px; font: inherit; font-weight: 700; color: #fff; background: #0062cc; border: 0; border-radius: 24px; cursor: pointer; }
+  .button { display: block; margin-top: 1.25rem; padding: .75rem; text-align: center; text-decoration: none; font-weight: 700; color: #fff; background: #0062cc; border-radius: 24px; }
+  img { max-width: 100%; border-radius: 12px; }
+  .big { font-size: 1.5rem; font-weight: 800; margin: 1rem 0 0; }
+  button.danger { background: #a11717; } button:disabled { opacity: .6; }
+  [role=status] { min-height: 1.6em; margin-top: 1rem; font-weight: 600; } .ok { color: var(--ok); } .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Skip</div>
+<h1>$title</h1>
+$body
+</main>
+</body>
+</html>

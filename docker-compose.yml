@@ -1,0 +1,40 @@
+# Runs the whole backend stack with `docker compose up --build`.
+# The Android emulator reaches it at 10.0.2.2:8000.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: skip
+      POSTGRES_PASSWORD: skip
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "skip"]
+      interval: 2s
+      retries: 30
+
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://skip:skip@db:5432/skip
+      # Override for anything real: `JWT_SECRET_KEY=... docker compose up`
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-change-me}
+      MIN_REAL_ROWS_FOR_TRAINING: ${MIN_REAL_ROWS_FOR_TRAINING:-500}
+      MODEL_RETRAIN_INTERVAL_SECONDS: ${MODEL_RETRAIN_INTERVAL_SECONDS:-86400}
+      # Optional integrations - unset means the feature reports itself disabled.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      # Prints emails in this log instead of sending them. Never set it on a real server.
+      LOG_EMAILS: "true"
+      # Photos go here until the container is recreated.
+      PHOTO_DIR: /tmp/photos
+
+volumes:
+  db:

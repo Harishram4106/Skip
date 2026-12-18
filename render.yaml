@@ -1,0 +1,38 @@
+# Deploys the backend to Render's free plan: New > Blueprint, then pick this repo.
+services:
+  - type: web
+    name: skip-api
+    runtime: docker
+    plan: free
+    region: virginia # keep this next to the database: every request talks to it
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      # Supabase > Connect > Session pooler. Not the direct connection: that one is
+      # IPv6 only.
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      # Shown on the privacy, terms and help pages, and told when someone reports a post.
+      # Google Play requires it.
+      - key: CONTACT_EMAIL
+        sync: false
+      # Brevo > SMTP & API > API keys. Sends password reset links.
+      - key: BREVO_API_KEY
+        sync: false
+      # An address you have verified in Brevo under Senders.
+      - key: EMAIL_FROM
+        sync: false
+      # Supabase > Settings > API Keys: the project URL and a *secret* key. Stores photos.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      # Google Cloud > Credentials > OAuth client of type Web. Turns on Google sign-in.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      # Set by Render's edge, so login limits apply per person and can't be dodged.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP

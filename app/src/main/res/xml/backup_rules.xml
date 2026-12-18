@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The session is encrypted with a key that never leaves
+     this device, so a backup of it is useless as well as unwanted. -->
+<full-backup-content>
+    <exclude domain="file" path="datastore/" />
+</full-backup-content>

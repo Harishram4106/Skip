@@ -1,0 +1,8 @@
+.env*
+.venv
+photos
+tests
+**/__pycache__
+app/ai/*.joblib
+app/ai/skip_*json
+app/ai/synthetic_queue_data.csv

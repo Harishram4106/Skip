@@ -1,0 +1,4 @@
+# Only for app/import_places.py, which runs on your machine, not the server.
+-r requirements.txt
+osmium==4.4.0
+tzfpy==2.2.0
