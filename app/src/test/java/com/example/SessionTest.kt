@@ -160,6 +160,7 @@ class SessionTest {
     viewModel.session.profile.deleteAccount("right")
 
     runBlocking { withTimeout(5_000) { viewModel.auth.currentUser.first { it == null } } }
+    assertNull(SkipApiClient.authToken)
     assertNull(SkipApiClient.refreshToken)
     assertFalse(viewModel.auth.sessionExpired.value)
   }

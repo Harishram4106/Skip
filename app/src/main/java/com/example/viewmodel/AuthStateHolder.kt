@@ -148,8 +148,8 @@ class AuthStateHolder internal constructor(
     }
 
     internal fun clearSession() {
-        _currentUser.value = null
         SkipApiClient.clearTokens()
+        _currentUser.value = null
         _authState.value = AuthUiState.Idle
 
         _passwordResetState.value = PasswordResetUiState.Idle
