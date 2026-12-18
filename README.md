@@ -1,7 +1,14 @@
 # Skip
 
-Shows how long the wait is at nearby places, and when to go instead. People check in,
-report what they see, and review places; their reports move the estimate for everyone.
+Skip is an Android app that helps you decide **where to go and when to visit** when a
+queue could change your plans. Open the nearby map to compare cafés, restaurants, banks,
+and other places by estimated wait. If you already know where you're going, look it up
+and check whether a quieter time is coming up.
+
+Each estimate starts with a typical wait for that kind of place and time of day. Recent
+community reports help adjust it, and Skip shows how many reports contributed and how
+recent they are. When there are no recent reports, the app labels the estimate as a
+typical wait.
 
 | Nearby | Search | Saved | Profile |
 | --- | --- | --- | --- |
@@ -11,9 +18,16 @@ The screenshots use a sample account and sample waits.
 
 ## What Skip does
 
-- Ranks nearby places by estimated wait and shows how fresh each estimate is.
-- Searches by place name, including alternate names such as Tamil and English.
-- Saves places, checks for quieter times, and tracks check-ins and contributions.
+- **Compare nearby places.** Browse the map or a ranked list to see estimated wait
+  times and crowd levels before choosing where to go.
+- **Find a specific place.** Search by name, including Tamil and English variants
+  where OpenStreetMap has both, and narrow results by place type.
+- **Pick a quieter time.** Compare hourly estimates during opening hours and see
+  which time Skip recommends.
+- **Save places you visit often.** Keep them in one list and enable alerts for
+  quieter periods.
+- **Share what you see.** Check in, submit wait reports, and leave reviews or
+  photos. See your visit history and contributions in your profile.
 
 ## Project layout
 
