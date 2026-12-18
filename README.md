@@ -281,6 +281,8 @@ The build stops if the address is missing or isn't HTTPS. The key alias must be 
 
 ## Licenses and attribution
 
+Skip's source code is available under the [MIT License](LICENSE).
+
 The bundled [Outfit font](app/src/main/assets/licenses/outfit.txt) and
 [MapLibre Native notices](app/src/main/assets/licenses/maplibre-native.txt) include their
 license terms. Map tiles come from [OpenFreeMap](https://openfreemap.org/), and
